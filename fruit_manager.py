@@ -1,4 +1,11 @@
 import json
+
+def ouvrir_prix(path="data/prix.json"):
+    with open(path, 'r', encoding='utf-8') as fichier:
+        prix = json.load(fichier)
+    return prix
+
+
 def ouvrir_inventaire(path="data/inventaire.json"):
     with open(path, 'r', encoding='utf-8') as fichier:
         inventaire = json.load(fichier)
@@ -30,11 +37,11 @@ def recolter(inventaire, fruit, quantite):
     inventaire[fruit] = inventaire.get(fruit, 0) + quantite
     print(f"\n Recolté {quantite} {fruit} supplémentaires ! ")
     
-def vendre(inventaire, fruit, quantite, tresorerie):
+def vendre(inventaire, fruit, quantite, tresorerie, prix):
     if inventaire.get(fruit, 0)>=quantite:
         inventaire[fruit] -= quantite
-        tresorerie += 1* quantite
-        print(f"\n vendu {quantite}{fruit} !")
+        tresorerie += prix.get(fruit, 0) * quantite
+        print(f"\n vendu {quantite} {fruit} !")
         return (inventaire, tresorerie)
     else:
         print(f"\n Pas assez de {fruit} pour vendre {quantite} unités.")
@@ -44,11 +51,12 @@ def vendre(inventaire, fruit, quantite, tresorerie):
 if __name__ == "__main__":
     inventaire = ouvrir_inventaire()
     tresorerie = ouvrir_tresorerie()
+    prix = ouvrir_prix()
     afficher_tresorerie(tresorerie)
     afficher_inventaire(inventaire)
     
     recolter(inventaire, 'bananes', 10)
-    inventaire, tresorerie = vendre(inventaire, "bananes", 5, tresorerie)
+    inventaire, tresorerie = vendre(inventaire, "bananes", 5, tresorerie, prix)
     
     ecrire_inventaire(inventaire)
     ecrire_tresorerie(tresorerie)
