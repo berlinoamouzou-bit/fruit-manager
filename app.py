@@ -35,3 +35,6 @@ ax.set_xlabel("Fruit")
 ax.set_ylabel("Quantité")
 ax.set_title("Inventaire")
 st.pyplot(fig)
+
+ecrire_inventaire(inventaire)
+ecrire_tresorerie(tresorerie)
